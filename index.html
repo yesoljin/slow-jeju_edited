@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="제주 관광지의 30일 집중률과 실제 연관 대체지를 비교하는 슬로우 제주 웹앱" />
+  <title>슬로우 제주 | 여유로운 제주 관광 선택</title>
+  <style>
+
+:root { --ink:#173647; --muted:#6b7e85; --ocean:#186b87; --ocean-deep:#0e506a; --paper:#fffdf8; --sand:#f3eddf; --line:#dfe8e5; --shadow:0 20px 60px rgba(22,68,83,.13); }
+* { box-sizing:border-box; }
+html { background:#edf5f3; }
+body { margin:0; color:var(--ink); background:#edf5f3; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif; letter-spacing:-.025em; }
+button,input { font:inherit; }
+button { color:inherit; }
+.landing-shell { position:relative; min-height:100vh; overflow:hidden; padding:36px clamp(20px,5vw,72px); color:white; background:linear-gradient(145deg,#0c566f 0%,#1c7891 55%,#70a89c 100%); }
+.landing-shell:before { content:""; position:absolute; inset:0; opacity:.2; background-image:radial-gradient(circle at 1px 1px,white 1px,transparent 0); background-size:32px 32px; }
+.landing-island { position:absolute; right:-10%; top:22%; width:62vw; height:35vw; max-height:520px; border-radius:58% 42% 54% 46% / 48% 52% 46% 54%; opacity:.16; background:#e6d8ad; transform:rotate(-11deg); box-shadow:inset 0 0 0 3px rgba(255,255,255,.28); }
+.brand { position:relative; z-index:2; display:flex; gap:10px; align-items:center; width:max-content; }
+.brand-mark { display:grid; width:40px; height:40px; border-radius:13px; color:#12546c; background:#f8db8c; font-size:19px; font-weight:900; place-items:center; box-shadow:0 6px 16px rgba(11,52,68,.15); }
+.brand div { display:flex; flex-direction:column; text-align:left; }.brand b { font-size:17px; }.brand small { margin-top:2px; opacity:.65; font-size:9px; letter-spacing:.16em; }
+.landing-card { position:relative; z-index:1; width:min(620px,100%); margin:6vh 0 0 6vw; padding:clamp(26px,4.5vw,52px); border:1px solid rgba(255,255,255,.35); border-radius:32px; color:var(--ink); background:rgba(255,253,248,.96); box-shadow:0 32px 100px rgba(5,42,55,.3); backdrop-filter:blur(20px); }
+.eyebrow,.section-kicker { margin:0 0 8px; color:#2a8296; font-size:12px; font-weight:850; letter-spacing:.08em; text-transform:uppercase; }
+.landing-card h1 { margin:0; font-size:clamp(38px,5vw,61px); line-height:1.08; letter-spacing:-.055em; }.landing-copy { max-width:480px; margin:18px 0 30px; color:var(--muted); font-size:16px; line-height:1.7; }
+.question-block { display:grid; grid-template-columns:34px 1fr; gap:12px; margin-top:24px; }.step-number { display:grid; width:28px; height:28px; border-radius:50%; color:white; background:var(--ocean); font-size:13px; font-weight:800; place-items:center; }.question-content strong { display:block; margin:3px 0 13px; font-size:16px; }
+.segmented { display:flex; padding:4px; border-radius:12px; background:#e9f0ee; }.segmented button { flex:1; padding:9px 12px; border:0; border-radius:9px; color:#61747a; background:transparent; cursor:pointer; font-weight:750; }.segmented button.active { color:var(--ocean-deep); background:white; box-shadow:0 3px 12px rgba(38,76,86,.1); }.segmented.wide { width:min(360px,100%); }.segmented.compact { width:170px; }
+.date-input,.search-input { width:min(360px,100%); margin-top:10px; padding:12px 14px; border:1px solid #cddcda; border-radius:12px; color:var(--ink); background:white; }.helper { margin:10px 0 0; color:var(--muted); font-size:13px; line-height:1.55; }
+.theme-chips,.filter-row { display:flex; gap:8px; flex-wrap:wrap; }.theme-chips button,.filter-row button { padding:9px 14px; border:1px solid #d4e0de; border-radius:999px; background:white; cursor:pointer; font-weight:700; }.theme-chips button.active,.filter-row button.active { border-color:var(--ocean); color:white; background:var(--ocean); }
+.primary-cta,.secondary-cta { display:flex; align-items:center; justify-content:center; gap:20px; border:0; border-radius:14px; cursor:pointer; font-weight:850; }.primary-cta { width:100%; margin-top:28px; padding:15px 18px; color:white; background:var(--ocean-deep); box-shadow:0 10px 24px rgba(14,80,106,.2); }.primary-cta:hover { background:#093f55; }.primary-cta.small { width:auto; margin:0; padding:13px 18px; gap:12px; }.secondary-cta { padding:13px 18px; border:1px solid #c8d8d6; background:white; }.secondary-cta:disabled { opacity:.45; cursor:not-allowed; }.data-note,.method-note { margin:14px 0 0; color:#809097; font-size:11px; line-height:1.55; text-align:center; }
+.app-shell { min-height:100vh; background:#edf5f3; }.topbar { display:flex; align-items:center; justify-content:space-between; min-height:74px; padding:12px clamp(18px,3vw,42px); border-bottom:1px solid #dbe7e4; background:rgba(255,253,248,.96); }.brand-button { padding:0; border:0; background:transparent; cursor:pointer; }.topbar-summary { display:flex; gap:8px; align-items:center; }.topbar-summary span { padding:8px 11px; border-radius:999px; color:#4f6e78; background:#eaf2ef; font-size:13px; font-weight:700; }.topbar-summary button { padding:8px 11px; border:0; color:var(--ocean); background:transparent; cursor:pointer; font-weight:800; }
+.workspace { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(420px,.9fr); min-height:calc(100vh - 124px); }.map-panel { display:flex; min-width:0; padding:28px clamp(18px,3vw,42px) 22px; border-right:1px solid #dce8e5; flex-direction:column; }.map-toolbar { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; }.map-toolbar h2,.detail-panel h2,.calendar-title h3 { margin:0; letter-spacing:-.04em; }.map-toolbar h2 { font-size:27px; }.filter-row { margin:18px 0 12px; }.filter-row button { padding:7px 12px; background:rgba(255,255,255,.7); font-size:13px; }
+.map-search { margin:14px 0 0; }
+.alternative-banner { display:flex; gap:12px; align-items:center; margin:16px 0 10px; padding:11px 13px; border-radius:12px; color:#375d67; background:#dff1ed; font-size:13px; }.alternative-banner span { flex:1; }.alternative-banner button { border:0; color:var(--ocean); background:transparent; cursor:pointer; font-weight:800; }
+.map-canvas { position:relative; min-height:520px; margin-top:8px; overflow:hidden; border:1px solid #d8e5e1; border-radius:26px; background-color:#dcefeb; background-image:linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px); background-size:42px 42px; box-shadow:inset 0 0 80px rgba(44,111,121,.08); }.map-canvas:before,.map-canvas:after { content:""; position:absolute; border-radius:50%; background:rgba(255,255,255,.3); }.map-canvas:before { width:150px; height:150px; right:-40px; top:-55px; }.map-canvas:after { width:90px; height:90px; left:12%; bottom:-30px; }
+.island { position:absolute; left:7%; top:13%; width:86%; height:66%; border:2px solid rgba(128,118,74,.25); border-radius:55% 45% 58% 42% / 52% 48% 55% 45%; background:linear-gradient(145deg,#e8dfbd,#d8cfaa); transform:rotate(-10deg); box-shadow:0 18px 40px rgba(84,100,78,.17),inset 0 0 50px rgba(255,255,255,.35); }.island:after { content:""; position:absolute; inset:18%; border-radius:50%; border:1px dashed rgba(84,100,78,.22); }.island span { position:absolute; color:rgba(60,83,70,.45); font-size:12px; font-weight:800; }.island span:nth-child(1){left:12%;top:35%}.island span:nth-child(2){left:41%;top:18%}.island span:nth-child(3){right:10%;top:34%}.island span:nth-child(4){left:56%;bottom:12%}.island span:nth-child(5){left:34%;bottom:18%}
+.map-pin { --x:50%; --y:50%; --pin:#2389a8; position:absolute; z-index:3; left:var(--x); top:var(--y); display:grid; width:30px; height:30px; padding:0; border:3px solid white; border-radius:50% 50% 50% 8px; color:white; background:var(--pin); cursor:pointer; place-items:center; transform:translate(-50%,-50%) rotate(-45deg); box-shadow:0 8px 18px rgba(31,73,81,.25); transition:.2s ease; }.map-pin:hover,.map-pin.selected { z-index:6; transform:translate(-50%,-50%) rotate(-45deg) scale(1.25); }.map-pin.selected { box-shadow:0 0 0 5px rgba(255,255,255,.7),0 9px 22px rgba(31,73,81,.3); }.map-pin.origin { border-color:#173647; }.map-pin.dim { opacity:.16; }.pin-icon,.pin-number { transform:rotate(45deg); font-size:11px; font-weight:900; }.pin-number { display:grid; width:18px; height:18px; border-radius:50%; color:var(--ink); background:white; place-items:center; }.pin-label { position:absolute; left:27px; top:26px; width:max-content; max-width:160px; padding:5px 8px; border:1px solid rgba(23,54,71,.1); border-radius:8px; color:var(--ink); background:rgba(255,255,255,.95); opacity:0; pointer-events:none; font-size:11px; font-weight:800; transform:rotate(45deg) translateY(3px); box-shadow:0 4px 12px rgba(31,73,81,.1); transition:.15s; }.map-pin:hover .pin-label,.map-pin.selected .pin-label,.map-pin.origin .pin-label { opacity:1; transform:rotate(45deg) translateY(0); }.map-caption { position:absolute; right:12px; bottom:10px; color:#6d8588; font-size:10px; }.legend { display:flex; gap:12px; margin-top:13px; flex-wrap:wrap; color:#536d75; font-size:11px; }.legend span { display:flex; align-items:center; gap:5px; }.legend i { display:block; width:10px; height:10px; border-radius:50%; }
+.detail-panel { overflow:auto; max-height:calc(100vh - 74px); padding:28px clamp(20px,3vw,38px) 32px; background:var(--paper); }.place-heading { display:flex; gap:16px; align-items:flex-start; justify-content:space-between; padding-bottom:20px; border-bottom:1px solid var(--line); }.place-heading h2 { margin-top:8px; font-size:29px; }.place-heading p { max-width:390px; margin:7px 0 0; color:var(--muted); font-size:13px; line-height:1.5; }.theme-badge,.no-data-badge,.selected-date { display:inline-flex; padding:6px 9px; border-radius:999px; color:#35616e; background:#e6f1ef; font-size:11px; font-weight:800; }.no-data-badge { color:#708087; background:#edf0f0; }.current-crowd { flex:0 0 auto; display:flex; min-width:80px; padding:10px 12px; border:1px solid color-mix(in srgb,var(--crowd),white 65%); border-radius:14px; background:color-mix(in srgb,var(--crowd),white 88%); flex-direction:column; text-align:center; }.current-crowd strong { color:var(--crowd); font-size:22px; }.current-crowd span { margin-top:2px; color:#516a72; font-size:10px; font-weight:800; }
+.jump-search { margin:14px 0 0; padding:12px 14px; border:1px solid var(--line); border-radius:14px; background:#fafbf9; }.jump-search label { display:block; margin-bottom:7px; color:#4f6971; font-size:12px; font-weight:800; }.jump-search .search-row { display:flex; gap:8px; }.jump-search input { flex:1; margin-top:0; }.jump-search button { padding:0 16px; border:0; border-radius:12px; color:white; background:var(--ocean-deep); cursor:pointer; font-weight:800; }
+.calendar-section { padding:22px 0 0; }.calendar-title { display:flex; align-items:center; justify-content:space-between; gap:12px; }.calendar-title h3 { font-size:20px; }.calendar-month { margin-top:19px; }.calendar-month>strong { display:block; margin-bottom:9px; color:#4d6870; font-size:13px; }.weekday-row,.calendar-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }.weekday-row { margin-bottom:5px; color:#87969b; font-size:10px; text-align:center; }.calendar-grid button { position:relative; min-height:58px; padding:6px 2px; border:2px solid transparent; border-radius:10px; cursor:pointer; transition:.15s; }.calendar-grid button:hover { transform:translateY(-2px); }.calendar-grid button.active { border-color:#163b4b; box-shadow:0 4px 12px rgba(23,54,71,.17); }.calendar-grid button.initial:after { content:"처음"; position:absolute; right:3px; top:3px; padding:1px 3px; border-radius:4px; color:white; background:rgba(23,54,71,.75); font-size:7px; }.calendar-grid button span,.calendar-grid button b,.calendar-grid button small { display:block; }.calendar-grid button span { font-size:10px; font-weight:800; }.calendar-grid button b { margin-top:2px; font-size:15px; }.calendar-grid button small { margin-top:2px; font-size:8px; font-weight:750; }.calendar-grid .relaxed { color:#155e53; background:#d7f0e8; }.calendar-grid .normal-low { color:#4d6d2b; background:#e4efd2; }.calendar-grid .normal-high { color:#725714; background:#f5e7b8; }.calendar-grid .busy { color:#81461f; background:#f8d2b9; }.calendar-grid .very-busy { color:#843534; background:#f4c2c0; }.calendar-blank { min-height:20px; }.empty-calendar { margin-top:18px; padding:28px; border:1px dashed #cbd9d6; border-radius:14px; color:#73878d; background:#f4f7f6; text-align:center; }.empty-calendar p { margin:6px 0 0; font-size:12px; }
+.comparison-strip { display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:center; margin-top:20px; padding:14px; border-radius:14px; background:#edf5f2; }.comparison-strip>div { display:flex; flex-direction:column; }.comparison-strip>div:last-of-type { text-align:right; }.comparison-strip span { color:#6b8187; font-size:10px; }.comparison-strip b { margin-top:2px; font-size:20px; }.comparison-strip p { grid-column:1/-1; margin:1px 0 0; color:#24745f; font-size:12px; font-weight:850; text-align:center; }.comparison-strip.worse p { color:#b25245; }.comparison-arrow { font-size:18px!important; }
+.visitor-details { margin-top:16px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:#fafbf9; }.visitor-details summary { cursor:pointer; color:#4f6971; font-size:12px; font-weight:800; }.visitor-details summary span { margin-left:6px; color:#a16d38; font-size:9px; }.visitor-chart { display:flex; height:110px; gap:8px; align-items:flex-end; margin-top:14px; }.visitor-chart div { display:flex; height:100%; flex:1; align-items:center; justify-content:flex-end; flex-direction:column; }.visitor-chart div>span { width:65%; min-width:9px; border-radius:5px 5px 2px 2px; background:#66a99c; }.visitor-chart b { margin-top:4px; color:#597078; font-size:8px; }.visitor-chart small { color:#8b999d; font-size:8px; }
+.detail-actions { display:flex; gap:9px; margin-top:18px; }.detail-actions>* { flex:1; }.source-strip { display:flex; min-height:50px; gap:12px; align-items:center; justify-content:center; padding:10px 20px; color:#62777d; background:#dfeae7; font-size:11px; flex-wrap:wrap; }.source-strip span { font-weight:900; }.source-strip b { padding:5px 8px; border-radius:6px; background:rgba(255,255,255,.65); }.source-strip .mock { color:#9b6d3f; }
+.modal-backdrop { position:fixed; z-index:50; inset:0; display:grid; padding:20px; background:rgba(10,38,50,.58); backdrop-filter:blur(7px); place-items:center; }.result-modal { position:relative; width:min(520px,100%); padding:35px; border-radius:28px; background:var(--paper); box-shadow:0 30px 100px rgba(5,32,42,.35); text-align:center; }.modal-close { position:absolute; right:18px; top:14px; border:0; color:#789097; background:transparent; cursor:pointer; font-size:28px; }.result-icon { display:grid; width:54px; height:54px; margin:0 auto 15px; border-radius:50%; color:white; background:#2a8c71; font-size:25px; font-weight:900; place-items:center; }.result-modal h2 { margin:5px 0 22px; font-size:31px; line-height:1.25; }.result-modal h2 em { color:#21836b; font-style:normal; }.result-compare { display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:center; }.result-compare>div { display:flex; min-height:145px; padding:16px; border:1px solid #e0e8e5; border-radius:15px; background:#f5f7f6; flex-direction:column; }.result-compare>div.after { border-color:#b9dccf; background:#eaf6f1; }.result-compare span { color:#7c8d92; font-size:10px; }.result-compare b { margin-top:7px; font-size:15px; }.result-compare small { margin-top:4px; color:#6a7e84; }.result-compare strong { margin-top:auto; font-size:26px; }.result-copy { color:#62777e; font-size:13px; }.result-actions { display:flex; gap:9px; margin-top:20px; }.result-actions>* { flex:1; }
+@media(max-width:980px){.workspace{grid-template-columns:1fr}.map-panel{border-right:0}.detail-panel{max-height:none}.map-canvas{min-height:470px}.landing-card{margin-left:0}.landing-island{width:90vw;height:54vw}}
+@media(max-width:620px){.landing-shell{padding:22px 14px}.landing-card{margin-top:28px;padding:25px 20px;border-radius:24px}.landing-card h1{font-size:40px}.topbar{align-items:flex-start}.topbar-summary{justify-content:flex-end;flex-wrap:wrap}.topbar-summary span{font-size:10px}.map-toolbar{flex-direction:column}.segmented.compact{width:100%}.map-canvas{min-height:420px}.pin-label{display:none}.place-heading{flex-direction:column}.current-crowd{align-self:flex-end;margin-top:-62px}.calendar-grid button{min-height:53px}.calendar-grid button small{font-size:7px}.detail-actions,.result-actions,.jump-search .search-row{flex-direction:column}.result-modal{padding:30px 20px}.result-compare{gap:7px}.source-strip{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    // ---------- 실제 제주 관광지 연관관계 데이터 (jeju_tourism_related_relations.csv 기반, 290곳) ----------
+    // 형식: 이름|주소|경도|위도|연관대체지명
+    const PLACE_RAW = `9.81파크||126.3665198|33.390065|아르떼뮤지엄/제주
+거문오름|제주특별자치도 제주시 조천읍 선교로 569-36|126.7179|33.4547|제주돌문화공원
+거슨세미오름||126.759186|33.450573|안돌오름
+검멀레해수욕장||126.967248|33.497279|비양도
+고스트타운|제주특별자치도 제주시 애월읍 부룡수길 35-14|126.3568659|33.47639696|9.81파크
+곽지해수욕장|제주특별자치도 제주시 애월읍 곽지리 1565|126.3031046|33.44853531|협재해수욕장
+관덕정||126.5219575|33.5132642|용두암
+관음사||126.5581441|33.42376153|천왕사
+교래자연휴양림||126.6667|33.4418|제주절물자연휴양림
+구엄리돌염전|제주특별자치도 제주시 애월읍 구엄리|126.381211|33.4789304|한담해안산책로
+구엄포구|제주특별자치도 제주시 애월읍 구엄리|126.3764113|33.48432972|가문동포구
+국립제주박물관|제주특별자치도 제주시 일주동로 17 (건입동)|126.54886|33.513375|삼성혈
+궷물오름|제주특별자치도 제주시 애월읍 유수암리|126.4075105|33.39710376|금오름
+그리스신화박물관|제주특별자치도 제주시 한림읍 광산로 942|126.3576543|33.34807248|제주아트서커스
+금능석물원|제주특별자치도 제주시 한림읍 한림로 176|126.2267487|33.38549108|한림공원
+금능해수욕장|제주특별자치도 제주시 한림읍 금능길 119-10|126.2360241|33.39031374|협재해수욕장
+금산공원||126.3306994|33.43386485|상가리야자숲
+금오름|제주특별자치도 제주시 한림읍 금악리|126.3059092|33.35552897|협재해수욕장
+김녕미로공원|제주특별자치도 제주시 구좌읍 만장굴길 122|126.7720396|33.53632473|김녕해수욕장
+김녕해수욕장|제주특별자치도 제주시 구좌읍 구좌해안로 237|126.7365512|33.55720814|함덕해수욕장
+김만덕기념관|제주특별자치도 제주시 산지로 7|126.5304138|33.51590645|삼양해수욕장
+넥슨컴퓨터박물관|제주특별자치도 제주시 1100로 3198-8|126.4857715|33.47216336|한라수목원
+노루생태관찰원||126.626621|33.44445478|제주절물자연휴양림
+노형수퍼마켙|제주특별자치도 제주시 노형로 89|126.4552188|33.46500811|제주아트서커스
+느지리오름|제주특별자치도 제주시 한림읍 봉수대길 5|126.2607963|33.36291356|오설록티뮤지엄
+다랑쉬오름||126.8228165|33.47596785|비자림
+당산봉|제주특별자치도 제주시 한경면 고산리|126.1727968|33.30780717|수월봉전망대
+더마파크|제주특별자치도 제주시 한림읍 월림7길 155|126.2430787|33.35492265|오설록티뮤지엄
+도두동무지개해안도로||126.4739327|33.5093109|용두암
+도두봉|제주특별자치도 제주시 도두항길 4-17 (도두일동)|126.4672362|33.50679256|이호테우해변
+도두항|제주특별자치도 제주시 도공로 2|126.4650003|33.5061676|용두암
+도치돌목장|제주특별자치도 제주시 애월읍 도치돌길 303|126.3667721|33.40975171|카멜리아힐
+돌하르방공원||126.6888123|33.5388475|함덕해수욕장
+동검은이오름|제주특별자치도 제주시 구좌읍 종달리 산70|126.8047|33.4494|제주절물자연휴양림
+동문재래시장|제주특별자치도 제주시 관덕로14길 20|126.5260588|33.51156242|함덕해수욕장
+동백동산|제주특별자치도 제주시 조천읍 동백로 77|126.7155|33.5098|함덕해수욕장
+두문포항||126.9106607|33.49655022|성산일출봉
+렛츠런파크/제주||126.395091|33.407571|이호테우해변
+만장굴/공사중(2025년하반기완공예정)||126.7706646|33.5280165|비자림
+메이즈랜드|제주특별자치도 제주시 구좌읍 비자림로 2134-47|126.8006766|33.48871878|제주레일바이크
+문도지오름|제주특별자치도 제주시 한림읍 금악리 3444|126.2944718|33.32681562|오설록티뮤지엄
+바농오름||126.6538014|33.4537782|서귀포김정희유배지
+바리메오름|제주특별자치도 제주시 애월읍 어음리 산1|126.3752995|33.39306481|새별오름
+방림원|제주특별자치도 제주시 한경면 용금로 864|126.2685851|33.33728622|저지오름
+백약이오름|제주특별자치도 서귀포시 표선면 성읍리 산1|126.7901844|33.43720516|용눈이오름
+별도봉|제주특별자치도 제주시 화북일동|126.5531118|33.51922867|사라봉공원
+별방진|제주특별자치도 제주시 구좌읍 하도리 3354|126.8843912|33.52620822|성산일출봉
+보성시장|제주특별자치도 제주시 동광로1길 32|126.5279699|33.5032717|삼성혈
+비밀의숲|제주특별자치도 제주시 구좌읍 송당리 2173|126.7552818|33.45377803|녹산로유채꽃도로
+비자림|제주특별자치도 제주시 구좌읍 비자숲길 55|126.8074761|33.48622196|성산일출봉
+사라봉공원|제주특별자치도 제주시 사라봉길 75 (건입동)|126.5462014|33.51603724|국립제주박물관
+사수항|제주특별자치도 제주시 서해안로 319 (도두이동)|126.479524|33.50963133|도두항
+산천단/제주시곰솔||126.5550308|33.4474924|삼성혈
+산호해수욕장||126.9432341|33.50230479|검멀레해수욕장
+삼다수숲길|제주특별자치도 제주시 조천읍 교래리|126.66661|33.420904|교래자연휴양림
+삼성혈||126.528946|33.50414593|전농로왕벚꽃거리
+삼양해수욕장|제주특별자치도 제주시 삼양이동|126.5852561|33.52552848|함덕해수욕장
+새별오름|제주특별자치도 제주시 애월읍 봉성리 산 59-8|126.3576|33.3663|협재해수욕장
+새별프렌즈|제주특별자치도 제주시 애월읍 평화로 1529|126.3636735|33.36158477|오설록티뮤지엄
+생각하는정원|제주특별자치도 제주시 한경면 녹차분재로 675|126.2551644|33.32537073|환상숲곶자왈공원
+서문공설시장|제주특별자치도 제주시 서문로4길 13-2|126.5179484|33.51137342|용두암해안도로
+서우봉||126.6775825|33.5458447|함덕해수욕장
+서프라이즈테마파크|제주특별자치도 제주시 조천읍 남조로 2243|126.6596066|33.4652169|제주돌문화공원
+선녀와나무꾼테마공원||126.7037135|33.47922995|에코랜드테마파크
+선운정사|제주특별자치도 제주시 애월읍 구몰동길 65|126.3071574|33.42938749|천왕사
+성김대건신부표착기념관|제주특별자치도 제주시 한경면 용수1길 108|126.1677386|33.32289153|성이시돌목장
+성불오름|제주특별자치도 제주시 구좌읍 중산간동로 2532|126.8086882|33.45945882|보롬왓
+성이시돌목장|제주특별자치도 제주시 한림읍 산록남로 53|126.3267464|33.35016878|금오름
+세화해수욕장|제주특별자치도 제주시 구좌읍 세화길|126.861237|33.525289|김녕해수욕장
+송당승마장|제주특별자치도 제주시 구좌읍 번영로 2015|126.7381781|33.43644885|함덕해수욕장
+쇠머리오름||126.9633808|33.49136887|검멀레해수욕장
+수목원테마파크||126.4879352|33.47068856|노형수퍼마켙
+수산봉|제주특별자치도 제주시 애월읍 수산리 산1-1|126.382836|33.47384765|구엄리돌염전
+수월봉|제주특별자치도 제주시 한경면 고산리 3760|126.1634201|33.29478901|신창풍차해안도로
+스누피가든|제주특별자치도 제주시 구좌읍 금백조로 930|126.778605|33.44337165|에코랜드테마파크
+신비의도로|제주특별자치도 제주시 1100로 2894-63 (노형동)|126.487501|33.45128821|1100고지 코스
+신흥해수욕장||126.648531|33.55194785|함덕해수욕장
+싱계물공원|제주특별자치도 제주시 한경면 신창리 1322-1|126.1738938|33.34341735|협재해수욕장
+아끈다랑쉬||126.8302943|33.47542129|용눈이오름
+아르떼뮤지엄/제주|제주특별자치도 제주시 애월읍 어림비로 478|126.3449766|33.3966944|오설록티뮤지엄
+아부오름|제주특별자치도 제주시 구좌읍 송당리|126.7776134|33.44732911|백약이오름
+안돌오름|제주특별자치도 제주시 구좌읍 송당리 산 66-2|126.7560845|33.45730544|성산일출봉
+알작지|제주특별자치도 제주시 테우해안로 60|126.4412415|33.49620443|이호테우해변
+어승생악||126.5067522|33.38565937|오라동메밀밭
+어영공원|제주특별자치도 제주시 서해안로 451 (용담삼동)|126.4875703|33.51837494|용연구름다리
+엉알해안|제주특별자치도 제주시 한경면 고산리|126.1676197|33.2994219|협재해수욕장
+에코랜드테마파크|제주특별자치도 제주시 조천읍 번영로 1278-169|126.6670617|33.45648743|함덕해수욕장
+연대포구|제주특별자치도 제주시 외도이동|126.4267094|33.49502933|가문동포구
+연북정|제주특별자치도 제주시 조천읍 조천리|126.635968|33.54023044|김녕해수욕장
+연화지||126.35397|33.446693|도치돌목장
+오현단|제주특별자치도 제주시 오현길 61|126.5255684|33.51026183|제주향교
+용눈이오름|제주특별자치도 제주시 구좌읍 종달논길|126.8320556|33.45880649|비자림
+용두암|제주특별자치도 제주시 용두암길 15 (용담이동)|126.5125099|33.51478129|도두동무지개해안도로
+용연계곡||126.5139125|33.51521182|용두암
+월령선인장군락지|제주특별자치도 제주시 한림읍 월령리|126.2157082|33.37802785|협재해수욕장
+월령포구|제주특별자치도 제주시 한림읍 월령리 317-1|126.2163109|33.3785528|판포포구
+월정리해변||126.79823|33.55504614|함덕해수욕장
+월정사||126.5100973|33.46676157|관음사
+이호테우해변|제주특별자치도 제주시 도리로|126.4531571|33.49741838|이호테우말등대
+자구내포구|제주특별자치도 제주시 한경면 노을해안로 1161|126.1651502|33.30939021|신창풍차해안도로
+저지문화예술인마을|제주특별자치도 제주시 한경면 저지14길 28-4|126.2671268|33.33954124|환상숲곶자왈공원
+저지오름||126.2517755|33.33382219|협재해수욕장
+전농로왕벚꽃거리||126.5171791|33.5045936|삼성혈
+절부암|제주특별자치도 제주시 한경면 용수리|126.1671081|33.32382753|제주추사관
+정물오름|제주특별자치도 제주시 한림읍 금악리|126.3302158|33.33802574|성이시돌목장
+제주4.3평화공원|제주특별자치도 제주시 명림로 430|126.6177605|33.44985404|제주돌문화공원
+제주공룡랜드/휴업중(미정)||126.43244|33.44299|제주월드컵경기장
+제주교육박물관|제주특별자치도 제주시 오복4길 25|126.537912|33.49461385|제주민속자연사박물관
+제주도립김창열미술관|제주특별자치도 제주시 용금로 883-5 김창열미술관|126.2686718|33.3390713|제주현대미술관
+제주도립미술관||126.4897521|33.45254893|한라수목원
+제주돌문화공원|제주특별자치도 제주시 조천읍 남조로 2023|126.6640038|33.44664958|한라산둘레길/사려니숲길
+제주드림타워복합리조트|제주특별자치도 제주시 노연로 12 (노형동)|126.4814595|33.4852623|항몽유적지
+제주라프|제주특별자치도 제주시 조천읍 선교로 115-1|126.7069686|33.48685138|보롬왓
+제주러브랜드|제주특별자치도 제주시 1100로 2894-72|126.4883787|33.45207635|신비의도로
+제주레일바이크|제주특별자치도 제주시 구좌읍 용눈이오름로 641|126.8366273|33.46435873|성산일출봉
+제주레포츠랜드|제주특별자치도 제주시 조천읍 와흘상서2길 47|126.638567|33.48179049|함덕해수욕장
+제주마방목지|제주특별자치도 제주시 516로 2480|126.603688|33.42758938|제주절물자연휴양림
+제주목관아|제주특별자치도 제주시 관덕로 25|126.522052|33.51367249|제주향교
+제주민속자연사박물관||126.5313374|33.50639015|삼성혈
+제주별빛누리공원|제주특별자치도 제주시 선돌목동길 60 (오등동)|126.5491972|33.44460631|삼성혈
+제주불빛정원|제주특별자치도 제주시 애월읍 평화로 2346|126.4089793|33.42262596|전농로왕벚꽃거리
+제주삼양동유적|제주특별자치도 제주시 선사로2길 13|126.5877976|33.52329821|궷물오름
+제주세계자연유산센터|제주특별자치도 제주시 조천읍 선교로 569-36|126.7147187|33.45688498|선녀와나무꾼테마공원
+제주센트럴파크|제주특별자치도 제주시 조천읍 비자림로 606|126.6745671|33.43322623|에코랜드테마파크
+제주신산공원||126.5337916|33.5052799|삼성혈
+제주절물자연휴양림|제주특별자치도 제주시 명림로 584|126.6252157|33.44007746|함덕해수욕장
+제주항|제주특별자치도 제주시 임항로 111|126.5342384|33.52006994|제주항/제4부두
+제주항일기념관|제주특별자치도 제주시 조천읍 신북로 303|126.6407703|33.54101099|한라수목원
+제주해녀박물관|제주특별자치도 제주시 구좌읍 해녀박물관길 26|126.8634367|33.52355186|성산일출봉
+제주향교|제주특별자치도 제주시 서문로 43|126.515822|33.51112824|제주목관아
+제주현대미술관|제주특별자치도 제주시 한경면 저지14길 35|126.2656714|33.33987452|제주도립김창열미술관
+지미봉|제주특별자치도 제주시 구좌읍 종달리|126.902007|33.49920316|별방진
+천왕사||126.4939972|33.40828722|관음사
+천진항||126.9516017|33.492818|검멀레해수욕장
+캐릭파크||126.70165|33.48002|하리보해피월드
+큰노꼬메오름|제주특별자치도 제주시 애월읍 유수암리|126.410403|33.38944|새별오름
+클랭블루||126.1772167|33.3449145|수월봉
+테디베어하우스테지움||126.3935836|33.41204355|노형수퍼마켙
+판포포구|제주특별자치도 제주시 한경면 판포리 2877-3|126.1996321|33.3654401|신창풍차해안도로
+평대리해수욕장||126.84808|33.53231|월정리해변
+포레스트사파리||126.7135515|33.4777041|함덕해수욕장
+하고수동해수욕장||126.9574574|33.51427461|검멀레해수욕장
+하도해수욕장||126.8988152|33.51353486|세화해수욕장
+한담해변|제주특별자치도 제주시 애월읍 애월로1길 26-4|126.3101064|33.46278384|곽지해수욕장
+한라산|제주특별자치도 서귀포시 토평동|126.53|33.3618|관음사
+한라생태숲|제주특별자치도 제주시 516로 2596|126.5982321|33.43194182|제주마방목지
+한라수목원|제주특별자치도 제주시 수목원길 72|126.4921488|33.46976928|이호테우해변
+한림공원|제주특별자치도 제주시 한림읍 한림로 300|126.2415557|33.38866596|협재해수욕장
+한림매일시장|제주특별자치도 제주시 한림읍 한림로 687|126.2649364|33.41613829|협재해수욕장
+함덕해수욕장||126.6683568|33.5439|김녕해수욕장
+항몽유적지||126.408596|33.452432|곽지해수욕장
+협재해수욕장|제주특별자치도 제주시 한림읍 한림로 329-10|126.2394419|33.39377648|신창풍차해안도로
+화조원|제주특별자치도 제주시 애월읍 애원로 804|126.3720161|33.41133773|곽지해수욕장
+훈데르트바서파크|제주특별자치도 제주시 우도면 우도해안길 32-12|126.9549442|33.49304081|산호해수욕장
+휴림|제주특별자치도 제주시 애월읍 광령남서길 40|126.4287993|33.44381004|금오름
+힐링카약파크비체올린||126.2182392|33.34945605|더마파크
+1100고지습지|제주특별자치도 서귀포시 1100로 1555|126.4630149|33.35767288|관음사
+5.16도로숲터널|제주특별자치도 서귀포시 남원읍 신례천로 267-110|126.6304292|33.31403869|신창풍차해안도로
+WE호텔|제주특별자치도 서귀포시 1100로 453-95|126.4439283|33.28606162|천지연폭포
+가파도|제주특별자치도 서귀포시 대정읍 가파로|126.2735773|33.16640338|용머리해안
+감귤박물관|제주특별자치도 서귀포시 효돈순환로 441|126.6080773|33.27115208|쇠소깍
+강정천|제주특별자치도 서귀포시 강정동|126.489|33.2325|강정포구
+강정포구|제주특별자치도 서귀포시 말질로 291|126.4750196|33.22716248|약천사
+개오름|제주특별자치도 서귀포시 표선면 성읍이리로57번길 162|126.7682286|33.4238621|삼양해수욕장
+건강과성박물관||126.3467|33.2549|용머리해안
+걸매생태공원||126.5551177|33.24996401|보목포구
+고근산|제주특별자치도 서귀포시 서호동|126.5139126|33.26682817|신비의도로
+고흐의정원|제주특별자치도 서귀포시 삼달신풍로 126-5|126.8440864|33.37340789|제주허브동산
+광치기해변|제주특별자치도 서귀포시 성산읍 고성리|126.9246505|33.45153935|성산일출봉
+구두미포구|제주특별자치도 서귀포시 보목동|126.5965116|33.23682723|보목포구
+군산오름|제주특별자치도 서귀포시 안덕면 창천리|126.3707|33.2532|안덕계곡
+기당미술관||126.5512404|33.24479785|왈종미술관
+낙타트래킹||126.77849|33.40256|오늘은카트레이싱
+남원큰엉||126.7037238|33.27337768|정방폭포
+노리매||126.287544|33.28257|랜딩컨벤션센터
+논짓물|제주특별자치도 서귀포시 예래해안로 256 (하예동)|126.3887658|33.23657675|대왕수천예래생태공원
+다이나믹메이즈/성읍점||126.785194|33.399128|제주레일바이크
+대록산||126.7291545|33.3995242|따라비오름
+대유ATV수렵사격랜드|제주특별자치도 서귀포시 상예로 381|126.3950608|33.2776146|오설록티뮤지엄
+대정성지||126.260782|33.25358398|용수성지
+대정향교|제주특별자치도 서귀포시 안덕면 향교로 165-17|126.288384|33.23954399|서귀포김정희유배지
+대평포구|제주특별자치도 서귀포시 안덕면 창천리 914-5|126.3620209|33.23651523|군산오름
+대포포구|제주특별자치도 서귀포시 대포동|126.4392114|33.23772742|주상절리대
+돈내코유원지||126.5825222|33.3002564|상효원수목원
+동백포레스트|제주특별자치도 서귀포시 남원읍 생기악로 53-38|126.6362151|33.30034863|쇠소깍
+동일리포구|제주특별자치도 서귀포시 대정읍 동일하모로98번길 14-32|126.2401122|33.22548954|화순항
+따라비오름|제주특별자치도 서귀포시 표선면 가시리|126.750331|33.38594378|표선해수욕장
+모슬포중앙시장|제주특별자치도 서귀포시 대정읍 영서중로13번길 9-8|126.2545126|33.22198031|모슬포항
+모지오름|제주특별자치도 서귀포시 표선면 성읍리|126.7728761|33.39626245|물영아리오름
+물영아리오름|제주특별자치도 서귀포시 남원읍 태수로 552|126.7169964|33.32685255|머체왓숲길
+박물관은살아있다/제주중문점||126.4092858|33.25466675|카멜리아힐
+법화사|제주특별자치도 서귀포시 하원북로35번길 15-28 법화사|126.4580036|33.26523857|주상절리대
+법환포구|제주특별자치도 서귀포시 법환동|126.5157103|33.23722868|속골유원지
+베릿내오름||126.4199139|33.2487389|주상절리대
+보목포구|제주특별자치도 서귀포시 보목포로 46 (보목동)|126.6067746|33.23924657|구두미포구
+본태박물관|제주특별자치도 서귀포시 안덕면 산록남로762번길 69|126.392545|33.30401|새별오름
+붉은오름자연휴양림|제주특별자치도 서귀포시 표선면 남조로 1487-73|126.6742708|33.39527487|산굼부리
+빛의벙커|제주특별자치도 서귀포시 성산읍 서성일로1168번길 89-17|126.8991669|33.43989578|성산일출봉
+사계해수욕장||126.3084396|33.22820142|용머리해안
+산방산||126.314011|33.24242771|용머리해안
+산방산탄산온천||126.298837|33.24893308|산방산
+상효원수목원|제주특별자치도 서귀포시 산록남로 2847-37|126.5860193|33.30724429|선덕사
+새섬공원|제주특별자치도 서귀포시 남성중로 43|126.5588093|33.23974853|정방폭포
+서건도|제주특별자치도 서귀포시 강정동|126.4927119|33.25402924|강정포구
+서귀포김정희유배지|제주특별자치도 서귀포시 대정읍 추사로 44|126.2783222|33.24993542|안덕계곡
+서귀포매일올레시장|제주특별자치도 서귀포시 서귀동|126.5641114|33.24872818|천지연폭포
+서귀포자연휴양림|제주특별자치도 서귀포시 1100로 882|126.4630827|33.31081973|1100고지 코스
+서귀포천문과학문화관|제주특별자치도 서귀포시 1100로 506-1 천문과학문화관|126.4604112|33.28887766|감귤박물관
+서귀포치유의숲|제주특별자치도 서귀포시 산록남로 2271|126.5261|33.2944|정방폭포
+서복전시관|제주특별자치도 서귀포시 칠십리로 156-8|126.5706415|33.24492593|성산일출봉
+섭지코지|제주특별자치도 서귀포시 성산읍 섭지코지로 107|126.9280674|33.43025009|성산일출봉
+섯알오름|제주특별자치도 서귀포시 대정읍 상모리 1618|126.2815563|33.2042092|모슬봉
+성산일출봉||126.9415156|33.45811112|섭지코지
+성산포종합여객터미널||126.9332|33.47211|성산일출봉
+성읍민속마을|제주특별자치도 서귀포시 표선면 성읍리|126.7882138|33.38843023|성산일출봉
+세계성문화박물관||126.5079958|33.2455983|엉또폭포
+세계술박물관|제주특별자치도 서귀포시 표선면 한마음초등로 431|126.8176315|33.3540345|광치기해변
+세계자동차&피아노박물관|제주특별자치도 서귀포시 안덕면 중산간서로 1610|126.3499459|33.28343763|제주아트서커스
+세계조가비박물관|제주특별자치도 서귀포시 태평로 284|126.5516736|33.24744479|제주여미지식물원
+소인국테마파크|제주특별자치도 서귀포시 안덕면 화순서동로 347|126.3320757|33.28158937|오설록티뮤지엄
+소정방폭포|제주특별자치도 서귀포시 칠십리로214번길 17-17 (동홍동)|126.5769659|33.24520655|휴애리자연생활공원
+소천지|제주특별자치도 서귀포시 칠십리로485번길 2 (보목동)|126.6027221|33.24177956|정방폭포
+솔오름||126.5171503|33.30508705|서귀포치유의숲
+송악산|제주특별자치도 서귀포시 대정읍 송악관광로 421-1|126.2903|33.1989|산방산
+쇠소깍|제주특별자치도 서귀포시 쇠소깍로 104 (하효동)|126.6224173|33.25427572|정방폭포
+신양섭지해수욕장|제주특별자치도 서귀포시 성산읍 섭지코지로 107|126.9280674|33.43025009|섭지코지
+씨오르리조트|제주특별자치도 서귀포시 이어도로 989|126.5185446|33.24246509|윈드1947카트테마파크
+아쿠아플라넷/제주|제주특별자치도 서귀포시 성산읍 섭지코지로 95|126.927859|33.43283313|성산일출봉
+아프리카박물관|제주특별자치도 서귀포시 이어도로 49|126.4290955|33.23989924|송악산
+안덕계곡|제주특별자치도 서귀포시 안덕면 감산리|126.3529101|33.25732945|군산오름
+약천사||126.449555|33.246208|주상절리대
+엉또폭포|제주특별자치도 서귀포시 엉또로 104 (강정동)|126.4984056|33.26727232|천제연폭포
+영주산|제주특별자치도 서귀포시 표선면 성읍리|126.8021127|33.38522803|따라비오름
+오늘은카트레이싱|제주특별자치도 서귀포시 표선면 중산간동로 4776|126.7905189|33.3815694|낙타트래킹
+오설록티뮤지엄||126.2893922|33.30608184|용머리해안
+오조포구|제주특별자치도 서귀포시 성산읍 오조로 33|126.9149846|33.45738299|섭지코지
+옷귀마테마타운|제주특별자치도 서귀포시 남원읍 서성로 955-117|126.6834298|33.34044801|세종특별자치시교육청/학생해양수련원
+외돌개||126.5462159|33.24026216|천지연폭포
+용머리해안|제주특별자치도 서귀포시 안덕면 사계리|126.3151|33.2317|산방산
+위미동백나무군락|제주특별자치도 서귀포시 남원읍 위미중앙로300번길 15|126.6749991|33.27287478|제주동백수목원
+위미항|제주특별자치도 서귀포시 남원읍 위미중앙로196번길 6-13|126.6623913|33.27130503|남원큰엉
+유민미술관||126.9272996|33.4300919|아쿠아플라넷/제주
+유채꽃프라자|제주특별자치도 서귀포시 표선면 녹산로 464-65|126.7317658|33.39373149|조랑말체험공원
+이랜드파크켄싱턴리조트/서귀포점||126.489375|33.2335718|주상절리대
+이승이오름||126.6229|33.3402|머체왓숲길
+이중섭거리|제주특별자치도 서귀포시 이중섭로 29 (서귀동)|126.5644698|33.24552021|천지연폭포
+이중섭미술관/창작스튜디오||126.5644705|33.24515927|엉또폭포
+일출랜드|제주특별자치도 서귀포시 성산읍 중산간동로 4150-30|126.8428065|33.3811208|제주레일바이크
+자구리문화예술공원||126.5675085|33.24194287|주상절리대
+점보빌리지|제주특별자치도 서귀포시 안덕면 평화로319번길 31-11|126.3055443|33.2763405|제주아트서커스
+정방폭포|제주특별자치도 서귀포시 칠십리로214번길 37 (동홍동)|126.5730501|33.24474795|천지연폭포
+정의향교|제주특별자치도 서귀포시 표선면 성읍서문로 14|126.800085|33.38690559|갓전시관
+정의현성|제주특별자치도 서귀포시 표선면 성읍리|126.8021127|33.38522803|영주산
+제주국제평화센터|제주특별자치도 서귀포시 중문관광로 227-24|126.4220627|33.24437086|중문색달해변
+제주동백수목원|제주특별자치도 서귀포시 남원읍 태위로 288|126.678|33.2753|쇠소깍
+제주모슬포알뜨르비행장일제지하벙커||126.2728315|33.20444355|수월봉지질트레일
+제주민속촌|제주특별자치도 서귀포시 표선면 민속해안로 631-34|126.8431023|33.3213163|성산일출봉
+제주신화월드/서머셋||126.318729|33.300126|신화테마파크
+제주아트서커스|제주특별자치도 서귀포시 안덕면 동광로 214|126.3449229|33.31436509|오설록티뮤지엄
+제주여미지식물원||126.4145703|33.2520502|주상절리대
+제주유리박물관|제주특별자치도 서귀포시 중산간서로 1403|126.3701776|33.27844684|카멜리아힐
+제주자연생태공원|제주특별자치도 서귀포시 성산읍 금백조로 448|126.8227319|33.43879189|제주레일바이크
+제주커피박물관바움|제주특별자치도 서귀포시 성산읍 서성일로1168번길 89-17|126.8991669|33.43989578|섭지코지
+제주항공우주박물관|제주특별자치도 서귀포시 안덕면 녹차분재로 218|126.2996275|33.30437064|오설록티뮤지엄
+제주해양동물박물관|제주특별자치도 서귀포시 성산읍 서성일로 689-21|126.8551404|33.42951566|성산일출봉
+제주허브동산|제주특별자치도 서귀포시 표선면 돈오름로 170|126.8155933|33.33045651|제주민속촌
+조랑말체험공원|제주특별자치도 서귀포시 표선면 녹산로 381-17|126.7356685|33.38347715|유채꽃프라자
+조안베어뮤지엄|제주특별자치도 서귀포시 대포로 113|126.4347575|33.24015509|주상절리대
+주상절리대||126.42586|33.23834|천제연폭포
+중문관광단지|제주특별자치도 서귀포시 색달동|126.4125|33.2487|주상절리대
+중문색달해변||126.4112108|33.24542891|주상절리대
+천제연폭포|제주특별자치도 서귀포시 천제연로 132|126.4184295|33.252656|주상절리대
+천지연폭포|제주특별자치도 서귀포시 서홍동 666-1|126.5595619|33.24474521|정방폭포
+초콜릿랜드|제주특별자치도 서귀포시 중문관광로110번길 15|126.4133189|33.24976735|용머리해안
+초콜릿박물관|제주특별자치도 서귀포시 대정읍 일주서로3000번길 144|126.2300127|33.25699217|모슬포항
+카멜리아힐|제주특별자치도 서귀포시 안덕면 병악로 166|126.3682547|33.28986831|오설록티뮤지엄
+테디베어뮤지엄/제주|제주특별자치도 서귀포시 중문관광로110번길 31|126.412146|33.25002|중문색달해변
+파더스가든|제주특별자치도 서귀포시 안덕면 병악로 44-33|126.3647391|33.28014101|뽀로로&타요테마파크/제주
+퍼시픽리솜|제주특별자치도 서귀포시 중문관광로 154-17|126.4156402|33.24498816|오설록티뮤지엄
+표선해수욕장|제주특별자치도 서귀포시 표선면 민속해안로 592|126.8424244|33.32566303|섭지코지
+피규어뮤지엄/제주|제주특별자치도 서귀포시 안덕면 한창로 243|126.3553982|33.28197122|헬로키티아일랜드
+하멜상선전시관||126.31374|33.23343|산방산
+하예포구||126.3753688|33.2338353|위미항
+헬로키티아일랜드||126.3521344|33.29008416|피규어뮤지엄/제주
+혼인지|제주특별자치도 서귀포시 성산읍 혼인지로 39-14|126.8948369|33.41475466|섭지코지
+화순곶자왈||126.3323756|33.26350623|산방산
+화순금모래해변||126.3335149|33.24070043|산방산
+황우지해안||126.5607118|33.24202887|천지연폭포
+황우지해안열두굴|제주특별자치도 서귀포시 서홍동|126.5607118|33.24202887|두머니물공원
+휴애리자연생활공원|제주특별자치도 서귀포시 남원읍 신례동로 256|126.6344184|33.30848705|쇠소깍`;
+
+    const THEMES = ["전체", "자연", "문화", "역사", "레저", "체험", "기타"];
+    const THEME_META = {
+      자연: { icon: "⛰", color: "#238f6f" },
+      문화: { icon: "🏛", color: "#8a6d3b" },
+      역사: { icon: "⛩", color: "#7a4a8f" },
+      레저: { icon: "🎢", color: "#c1592c" },
+      체험: { icon: "🌾", color: "#7a8f3a" },
+      기타: { icon: "◆", color: "#3a7ca5" },
+    };
+    const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+    const DAY_LABELS = ["월", "화", "수", "목", "금", "토", "일"];
+
+    function classifyTheme(name) {
+      if (/유적|향교|성지|유배지|기념관|4\.3|현성|추사|김대건/.test(name)) return "역사";
+      if (/카트|승마|골프|짚라인|래프|ATV|레일바이크|서핑|사격|레포츠|카약/.test(name)) return "레저";
+      if (/체험|목장|농장|온천|수렵/.test(name)) return "체험";
+      if (/오름|봉$|숲|폭포|해수욕장|계곡|포구|항$|해안|동굴|굴$|곶자왈|생태|자연휴양림|수목원/.test(name)) return "자연";
+      if (/박물관|미술관|전시|테마파크|타운|랜드$|뮤지엄|서커스|파크$|공원|정원|마을|시장/.test(name)) return "문화";
+      return "기타";
+    }
+
+    function hashSeed(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function mulberry32(seed) {
+      let a = seed;
+      return function () {
+        a |= 0;
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    const FORECAST_DATES = [];
+    (function buildDates() {
+      const start = new Date(2026, 6, 15, 12);
+      for (let i = 0; i < 30; i++) {
+        const d = new Date(start);
+        d.setDate(start.getDate() + i);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        FORECAST_DATES.push({ date: `${y}${m}${day}`, weekday: d.getDay() });
+      }
+    })();
+
+    function buildForecast(seed) {
+      const rng = mulberry32(seed);
+      const base = 24 + rng() * 22;
+      return FORECAST_DATES.map((info, index) => {
+        const weekendBoost = info.weekday === 0 || info.weekday === 6 ? 20 + rng() * 12 : info.weekday === 5 ? 10 + rng() * 8 : 0;
+        const drift = Math.sin((index / 30) * Math.PI * 2 + seed % 7) * 8;
+        const noise = (rng() - 0.5) * 14;
+        const rate = Math.min(97, Math.max(3, base + weekendBoost + drift + noise));
+        return { date: info.date, rate };
+      });
+    }
+
+    function buildDailyVisitors(seed) {
+      const rng = mulberry32(seed + 777);
+      const base = 400 + rng() * 2600;
+      return DAY_LABELS.map((label, index) => {
+        const weekendBoost = index >= 4 ? 1 + rng() * 0.6 : 1;
+        return { label, count: Math.round(base * weekendBoost * (0.8 + rng() * 0.4)) };
+      });
+    }
+
+    // ---------- 데이터 파싱 ----------
+    const rawPlaces = PLACE_RAW.trim().split("\n").map((line) => {
+      const [name, address, lng, lat, relatedName] = line.split("|");
+      return { name, address, lng: Number(lng), lat: Number(lat), relatedName };
+    });
+
+    const lngs = rawPlaces.map((p) => p.lng);
+    const lats = rawPlaces.map((p) => p.lat);
+    const lngMin = Math.min(...lngs), lngMax = Math.max(...lngs);
+    const latMin = Math.min(...lats), latMax = Math.max(...lats);
+
+    const places = rawPlaces.map((p, index) => {
+      const seed = hashSeed(p.name);
+      return {
+        id: "p" + index,
+        name: p.name,
+        address: p.address || "주소 정보 없음",
+        theme: classifyTheme(p.name),
+        mapX: 8 + ((p.lng - lngMin) / (lngMax - lngMin)) * 84,
+        mapY: 10 + ((latMax - p.lat) / (latMax - latMin)) * 78,
+        forecast: buildForecast(seed),
+        dailyVisitors: buildDailyVisitors(seed),
+        relatedName: p.relatedName,
+        relations: [],
+      };
+    });
+
+    const nameToPlace = new Map(places.map((p) => [p.name, p]));
+    places.forEach((p) => {
+      const target = nameToPlace.get(p.relatedName);
+      if (target && target.id !== p.id) p.relations = [{ placeId: target.id }];
+    });
+
+    const placeNames = places.map((p) => p.name).sort((a, b) => a.localeCompare(b, "ko"));
+
+    // ---------- 상태 ----------
+    const state = {
+      selectedThemes: [],
+      dateMode: "flexible",
+      dateInput: "2026-07-20",
+      landingQuery: "",
+      mapQuery: "",
+      jumpQuery: "",
+      started: false,
+      selectedId: places[0].id,
+      originId: null,
+      showAlternatives: false,
+      mapMode: "theme",
+      activeDate: null,
+      initialDate: null,
+      showResult: false,
+    };
+
+    const app = document.getElementById("app");
+
+    const datalist = document.createElement("datalist");
+    datalist.id = "place-options";
+    datalist.innerHTML = placeNames.map((name) => `<option value="${escapeHtml(name)}">`).join("");
+    document.body.appendChild(datalist);
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function crowdLevel(rate) {
+      if (rate === null || rate === undefined) return { key: "none", label: "예측 없음", color: "#9aa7ab" };
+      if (rate < 20) return { key: "relaxed", label: "여유", color: "#238f7a" };
+      if (rate < 40) return { key: "normal-low", label: "보통·여유", color: "#75a94f" };
+      if (rate < 60) return { key: "normal-high", label: "보통·붐빔", color: "#d1a12d" };
+      if (rate < 80) return { key: "busy", label: "혼잡", color: "#e57a36" };
+      return { key: "very-busy", label: "매우 혼잡", color: "#d94f4f" };
+    }
+
+    function averageRate(place) {
+      if (!place.forecast.length) return null;
+      return place.forecast.reduce((sum, item) => sum + item.rate, 0) / place.forecast.length;
+    }
+
+    function rateFor(place, date) {
+      if (!date) return averageRate(place);
+      return place.forecast.find((item) => item.date === date)?.rate ?? null;
+    }
+
+    function formatDate(date) {
+      if (!date) return "날짜 미정";
+      return `${Number(date.slice(4, 6))}월 ${Number(date.slice(6, 8))}일`;
+    }
+
+    function dateObject(date) {
+      return new Date(Number(date.slice(0, 4)), Number(date.slice(4, 6)) - 1, Number(date.slice(6, 8)), 12);
+    }
+
+    function calendarGroups(forecast) {
+      const groups = new Map();
+      forecast.forEach((item) => {
+        const key = item.date.slice(0, 6);
+        groups.set(key, [...(groups.get(key) ?? []), item]);
+      });
+      return [...groups.entries()];
+    }
+
+    function findByName(query) {
+      if (!query) return null;
+      const exact = places.find((p) => p.name === query.trim());
+      if (exact) return exact;
+      const loose = places.find((p) => p.name.toLowerCase() === query.trim().toLowerCase());
+      return loose ?? null;
+    }
+
+    function selectedPlace() {
+      return places.find((place) => place.id === state.selectedId) ?? places[0];
+    }
+
+    function originPlace() {
+      return places.find((place) => place.id === state.originId) ?? selectedPlace();
+    }
+
+    function getComparison() {
+      const selected = selectedPlace();
+      const origin = originPlace();
+      if (!state.activeDate || !selected.forecast.length) return null;
+      const isAlternative = origin.id !== selected.id;
+      let beforeRate;
+      let beforeDateLabel;
+
+      if (state.initialDate) {
+        beforeRate = rateFor(origin, state.initialDate);
+        beforeDateLabel = formatDate(state.initialDate);
+      } else if (isAlternative) {
+        beforeRate = rateFor(origin, state.activeDate);
+        beforeDateLabel = formatDate(state.activeDate);
+      } else {
+        beforeRate = averageRate(origin);
+        beforeDateLabel = "30일 평균";
+      }
+
+      const afterRate = rateFor(selected, state.activeDate);
+      if (beforeRate === null || afterRate === null || beforeRate === 0) return null;
+      return {
+        beforeRate,
+        afterRate,
+        reduction: ((beforeRate - afterRate) / beforeRate) * 100,
+        beforeDateLabel,
+        afterDateLabel: formatDate(state.activeDate),
+      };
+    }
+
+    function brand(button = false) {
+      const tag = button ? "button" : "div";
+      return `<${tag} class="brand ${button ? "brand-button" : "brand-light"}" ${button ? 'data-action="reset" aria-label="처음 화면으로"' : ""}>
+        <span class="brand-mark">틈</span><div><b>슬로우 제주</b><small>SLOW JEJU</small></div>
+      </${tag}>`;
+    }
+
+    function themeButtons(className = "theme-chips") {
+      return `<div class="${className}" role="group" aria-label="여행 테마 (복수 선택 가능)">${THEMES.map((item) => {
+        const active = item === "전체" ? state.selectedThemes.length === 0 : state.selectedThemes.includes(item);
+        return `<button class="${active ? "active" : ""}" data-action="theme" data-value="${item}">${item}</button>`;
+      }).join("")}</div>`;
+    }
+
+    function renderLanding() {
+      app.innerHTML = `<main class="landing-shell">
+        <div class="landing-island" aria-hidden="true"></div>
+        <header>${brand()}</header>
+        <section class="landing-card">
+          <p class="eyebrow">붐빔을 피해 만나는 또 다른 제주</p>
+          <h1>조금 더 여유로운<br>제주를 골라보세요.</h1>
+          <p class="landing-copy">실제 제주 관광지 ${places.length}곳의 연관 데이터를 바탕으로, 더 여유로운 날짜나 연관 대체지를 한눈에 비교해요.</p>
+          <div class="question-block">
+            <span class="step-number">1</span>
+            <div class="question-content">
+              <strong>여행 날짜를 정하셨나요?</strong>
+              <div class="segmented wide" role="group" aria-label="날짜 선택 방식">
+                <button class="${state.dateMode === "fixed" ? "active" : ""}" data-action="date-mode" data-value="fixed">날짜 선택</button>
+                <button class="${state.dateMode === "flexible" ? "active" : ""}" data-action="date-mode" data-value="flexible">날짜 미정</button>
+              </div>
+              ${state.dateMode === "fixed"
+                ? `<input class="date-input" type="date" min="2026-07-15" max="2026-08-13" value="${state.dateInput}" data-action="date-input" aria-label="방문 날짜">`
+                : `<p class="helper">가고 싶은 장소를 먼저 고르면 30일 중 여유로운 날짜를 찾아드려요.</p>`}
+            </div>
+          </div>
+          <div class="question-block">
+            <span class="step-number">2</span>
+            <div class="question-content"><strong>어떤 제주를 만나고 싶나요?</strong>${themeButtons()}<p class="helper">여러 테마를 함께 골라도 좋아요.</p></div>
+          </div>
+          <div class="question-block">
+            <span class="step-number">3</span>
+            <div class="question-content">
+              <strong>가고 싶은 관광지를 이미 알고 있나요? (선택)</strong>
+              <input class="search-input" list="place-options" placeholder="예: 성산일출봉, 협재해수욕장 …" value="${escapeHtml(state.landingQuery)}" data-action="landing-query" autocomplete="off">
+              <p class="helper">${state.landingQuery && !findByName(state.landingQuery) ? "목록에 있는 정확한 관광지명을 선택해주세요. 비워두면 테마 기준으로 추천해드려요." : "입력하면 테마 대신 그 관광지부터 바로 보여드려요."}</p>
+            </div>
+          </div>
+          <button class="primary-cta" data-action="start">${findByName(state.landingQuery) ? `${escapeHtml(findByName(state.landingQuery).name)} 바로 보기` : "관광지도에서 찾아보기"} <span>→</span></button>
+          <p class="data-note">제주 전역 실제 관광지 ${places.length}곳 · 관광지 연관관계 데이터 · 30일 집중률 예측(시연)</p>
+        </section>
+      </main>`;
+    }
+
+    function renderMapPins(visiblePlaces, relationIds, origin, dimmed) {
+      return visiblePlaces.map((place) => {
+        const rate = state.mapMode === "crowd" ? rateFor(place, state.activeDate) : null;
+        const level = crowdLevel(rate ?? (state.mapMode === "crowd" ? averageRate(place) : null));
+        const meta = THEME_META[place.theme] ?? THEME_META.기타;
+        const relatedIndex = relationIds.indexOf(place.id);
+        const pinColor = state.mapMode === "theme" ? meta.color : level.color;
+        const isDim = dimmed && dimmed.length && !dimmed.includes(place.id);
+        const classes = ["map-pin", state.selectedId === place.id ? "selected" : "", state.showAlternatives && place.id === origin.id ? "origin" : "", isDim ? "dim" : ""].filter(Boolean).join(" ");
+        return `<button class="${classes}" style="--x:${place.mapX}%;--y:${place.mapY}%;--pin:${pinColor}" data-action="select-place" data-value="${place.id}" aria-label="${escapeHtml(place.name)} 선택">
+          ${relatedIndex >= 0 ? `<span class="pin-number">${relatedIndex + 1}</span>` : `<span class="pin-icon">${meta.icon}</span>`}
+          <span class="pin-label">${escapeHtml(place.name)}</span>
+        </button>`;
+      }).join("");
+    }
+
+    function renderCalendar(selected) {
+      if (!selected.forecast.length) return `<div class="empty-calendar"><b>집중률 예측 데이터가 없어요.</b><p>관광 기본정보와 연관 장소는 확인할 수 있습니다.</p></div>`;
+      return calendarGroups(selected.forecast).map(([month, items]) => {
+        const firstDay = dateObject(items[0].date).getDay();
+        const title = `${Number(month.slice(4, 6))}월 ${Number(items[0].date.slice(6, 8))}일–${Number(items.at(-1).date.slice(6, 8))}일`;
+        const blanks = Array.from({ length: firstDay }, (_, index) => `<span class="calendar-blank" aria-hidden="true" data-blank="${index}"></span>`).join("");
+        const days = items.map((item) => {
+          const level = crowdLevel(item.rate);
+          const classes = [level.key, state.activeDate === item.date ? "active" : "", state.initialDate === item.date ? "initial" : ""].filter(Boolean).join(" ");
+          return `<button class="${classes}" data-action="select-date" data-value="${item.date}" title="${formatDate(item.date)} ${item.rate.toFixed(2)} ${level.label}">
+            <span>${Number(item.date.slice(6, 8))}</span><b>${item.rate.toFixed(0)}</b><small>${level.label}</small>
+          </button>`;
+        }).join("");
+        return `<div class="calendar-month"><strong>${title}</strong><div class="weekday-row">${WEEKDAYS.map((day) => `<span>${day}</span>`).join("")}</div><div class="calendar-grid">${blanks}${days}</div></div>`;
+      }).join("");
+    }
+
+    function comparisonStrip(comparison) {
+      if (!comparison || !state.activeDate) return "";
+      return `<div class="comparison-strip ${comparison.reduction > 0 ? "better" : "worse"}">
+        <div><span>${comparison.beforeDateLabel}</span><b>${comparison.beforeRate.toFixed(2)}</b></div><span class="comparison-arrow">→</span>
+        <div><span>${comparison.afterDateLabel}</span><b>${comparison.afterRate.toFixed(2)}</b></div>
+        <p>${comparison.reduction > 0 ? `예상 혼잡 부담 ${comparison.reduction.toFixed(1)}% 감소` : "기준보다 더 붐빌 수 있어요"}</p>
+      </div>`;
+    }
+
+    function renderResult(comparison, selected, origin) {
+      if (!state.showResult || !comparison) return "";
+      return `<div class="modal-backdrop" data-action="close-result">
+        <section class="result-modal" role="dialog" aria-modal="true" aria-labelledby="result-title" data-modal="true">
+          <button class="modal-close" data-action="close-result" aria-label="결과 닫기">×</button>
+          <div class="result-icon">✓</div><p class="eyebrow">여유로운 선택 완료</p>
+          <h2 id="result-title">예상 혼잡 부담이<br><em>${comparison.reduction.toFixed(1)}%</em> 낮아졌어요.</h2>
+          <div class="result-compare">
+            <div><span>변경 전</span><b>${escapeHtml(origin.name)}</b><small>${comparison.beforeDateLabel}</small><strong>${comparison.beforeRate.toFixed(2)}</strong></div>
+            <span>→</span>
+            <div class="after"><span>변경 후</span><b>${escapeHtml(selected.name)}</b><small>${comparison.afterDateLabel}</small><strong>${comparison.afterRate.toFixed(2)}</strong></div>
+          </div>
+          <p class="result-copy">가고 싶은 경험은 유지하면서 조금 더 여유로운 제주를 선택했어요.</p>
+          <div class="result-actions"><button class="secondary-cta" data-action="close-result">지도에서 다시 보기</button><button class="primary-cta small" data-action="reset">다른 장소 찾기</button></div>
+          <p class="method-note">예상 혼잡 부담 감소율은 상대 집중률을 비교한 시연용 지표입니다.</p>
+        </section>
+      </div>`;
+    }
+
+    function renderApp() {
+      const selected = selectedPlace();
+      const origin = originPlace();
+      const relationIds = state.showAlternatives ? origin.relations.map((relation) => relation.placeId) : [];
+      const query = state.mapQuery.trim().toLowerCase();
+      let visiblePlaces;
+      let dimmed = null;
+      if (state.showAlternatives) {
+        visiblePlaces = places.filter((place) => place.id === origin.id || relationIds.includes(place.id));
+      } else if (query) {
+        visiblePlaces = places.filter((place) => place.name.toLowerCase().includes(query));
+      } else {
+        visiblePlaces = places.filter((place) => state.selectedThemes.length === 0 || state.selectedThemes.includes(place.theme));
+      }
+      const selectedRate = rateFor(selected, state.activeDate);
+      const selectedLevel = crowdLevel(selectedRate);
+      const comparison = getComparison();
+      const maxVisitor = Math.max(...selected.dailyVisitors.map((item) => item.count), 1);
+      const legend = state.mapMode === "theme"
+        ? Object.entries(THEME_META).map(([name, meta]) => `<span><i style="background:${meta.color}"></i>${name}</span>`).join("")
+        : [10, 30, 50, 70, 90, null].map((value) => { const level = crowdLevel(value); return `<span><i style="background:${level.color}"></i>${level.label}</span>`; }).join("");
+
+      app.innerHTML = `<main class="app-shell">
+        <header class="topbar">${brand(true)}<div class="topbar-summary"><span>${state.initialDate ? formatDate(state.initialDate) : "날짜 미정"}</span><span>${state.selectedThemes.length ? state.selectedThemes.join("·") : "전체"} 테마</span><button data-action="reset">조건 바꾸기</button></div></header>
+        <section class="workspace">
+          <section class="map-panel" aria-label="제주 관광지도">
+            <div class="map-toolbar"><div><p class="section-kicker">실제 관광지 ${places.length}곳</p><h2>${state.showAlternatives ? `${escapeHtml(origin.name)}의 연관 대체지` : "어디로 떠나볼까요?"}</h2></div>
+              <div class="segmented compact" role="group" aria-label="지도 보기 방식"><button class="${state.mapMode === "theme" ? "active" : ""}" data-action="map-mode" data-value="theme">테마</button><button class="${state.mapMode === "crowd" ? "active" : ""}" data-action="map-mode" data-value="crowd">붐빔</button></div>
+            </div>
+            ${state.showAlternatives ? `<div class="alternative-banner"><b>연관 대체지 ${relationIds.length}곳</b><span>핀을 눌러 30일 붐빔을 비교해 보세요.</span><button data-action="close-alternatives">대체지 닫기</button></div>` : `${themeButtons("filter-row")}<div class="map-search"><input class="search-input" list="place-options" placeholder="관광지명으로 검색해서 바로 찾기" value="${escapeHtml(state.mapQuery)}" data-action="map-query" autocomplete="off"></div>`}
+            <div class="map-canvas"><div class="island" aria-hidden="true"><span>한림</span><span>제주시</span><span>성산</span><span>서귀포</span><span>중문</span></div>${renderMapPins(visiblePlaces, relationIds, origin, state.showAlternatives ? null : (query ? visiblePlaces.map(p=>p.id) : null))}<div class="map-caption">실제 지도 대신 상대 위치를 표현한 시연용 지도입니다.</div></div>
+            <div class="legend">${legend}</div>
+          </section>
+          <aside class="detail-panel" aria-label="선택 관광지 상세정보">
+            <div class="place-heading"><div><span class="theme-badge">${THEME_META[selected.theme]?.icon ?? "◆"} ${selected.theme}</span><h2>${escapeHtml(selected.name)}</h2><p>${escapeHtml(selected.address)}</p></div>
+              ${selected.forecast.length ? `<div class="current-crowd" style="--crowd:${selectedLevel.color}"><strong>${(selectedRate ?? averageRate(selected)).toFixed(2)}</strong><span>${state.activeDate ? selectedLevel.label : "30일 평균"}</span></div>` : `<span class="no-data-badge">집중률 예측 없음</span>`}
+            </div>
+            <div class="jump-search">
+              <label for="jump-input">다른 관광지명으로 붐빔 달력 바로 보기</label>
+              <div class="search-row">
+                <input id="jump-input" class="search-input" list="place-options" placeholder="관광지명을 입력하세요" value="${escapeHtml(state.jumpQuery)}" data-action="jump-query" autocomplete="off">
+                <button data-action="jump-go" type="button">이동</button>
+              </div>
+            </div>
+            <section class="calendar-section"><div class="calendar-title"><div><p class="section-kicker">30일 붐빔 달력</p><h3>날짜별 여유를 한눈에</h3></div>${state.activeDate ? `<span class="selected-date">선택 · ${formatDate(state.activeDate)}</span>` : ""}</div>${renderCalendar(selected)}</section>
+            ${comparisonStrip(comparison)}
+            <details class="visitor-details"><summary>최근 7일 관광객 추이 <span>시연용 가상 데이터</span></summary><div class="visitor-chart">${selected.dailyVisitors.map((item) => `<div><span style="height:${Math.max(18, item.count / maxVisitor * 100)}%"></span><b>${item.count.toLocaleString()}</b><small>${item.label}</small></div>`).join("")}</div></details>
+            <div class="detail-actions">${!state.showAlternatives
+              ? `<button class="secondary-cta" data-action="show-related" ${selected.relations.length ? "" : "disabled"}>연관 대체지 지도에서 보기 <span>↗</span></button>`
+              : `<button class="secondary-cta" data-action="back-origin">기준 장소로 돌아가기</button>`}
+              ${comparison && comparison.reduction > 0 ? `<button class="primary-cta small" data-action="show-result">최종 결과 보기 <span>→</span></button>` : ""}
+            </div>
+            <p class="method-note">집중률 단계는 실제 관광지 연관 데이터를 바탕으로 서비스에서 생성한 5단계 시연용 예측이며, 실시간 혼잡도나 실제 방문객 수를 의미하지 않습니다.</p>
+          </aside>
+        </section>
+        <section class="source-strip"><span>사용 데이터</span><b>제주 관광지 연관관계(CSV)</b><b>실주소·좌표</b><b>30일 집중률 예측(시연)</b><b class="mock">일일 관광객 · 시연용</b></section>
+        ${renderResult(comparison, selected, origin)}
+      </main>`;
+    }
+
+    function render() {
+      const active = document.activeElement;
+      const focusInfo = active && active.dataset && active.dataset.action && app.contains(active)
+        ? { action: active.dataset.action, start: active.selectionStart, end: active.selectionEnd }
+        : null;
+      if (state.started) renderApp(); else renderLanding();
+      if (focusInfo) {
+        const el = app.querySelector(`[data-action="${focusInfo.action}"]`);
+        if (el && typeof el.focus === "function") {
+          el.focus();
+          if (typeof el.setSelectionRange === "function" && focusInfo.start != null) {
+            try { el.setSelectionRange(focusInfo.start, focusInfo.end); } catch (e) {}
+          }
+        }
+      }
+    }
+
+    function startExplore() {
+      const nextDate = state.dateMode === "fixed" ? state.dateInput.replaceAll("-", "") : null;
+      const searched = findByName(state.landingQuery);
+      const first = searched ?? (state.selectedThemes.length === 0 ? places[0] : places.find((place) => state.selectedThemes.includes(place.theme)) ?? places[0]);
+      state.initialDate = nextDate;
+      state.activeDate = nextDate;
+      state.mapMode = nextDate ? "crowd" : "theme";
+      state.selectedId = first.id;
+      state.originId = null;
+      state.showAlternatives = false;
+      if (searched) state.selectedThemes = [searched.theme];
+      state.started = true;
+    }
+
+    function reset() {
+      state.started = false;
+      state.showAlternatives = false;
+      state.originId = null;
+      state.showResult = false;
+      state.landingQuery = "";
+      state.mapQuery = "";
+      state.jumpQuery = "";
+    }
+
+    function jumpToPlace(query) {
+      const target = findByName(query);
+      if (!target) return false;
+      state.selectedId = target.id;
+      state.originId = null;
+      state.showAlternatives = false;
+      state.jumpQuery = "";
+      return true;
+    }
+
+    app.addEventListener("change", (event) => {
+      if (event.target.matches('[data-action="date-input"]')) { state.dateInput = event.target.value; render(); }
+      if (event.target.matches('[data-action="landing-query"]')) { state.landingQuery = event.target.value; render(); }
+      if (event.target.matches('[data-action="map-query"]')) {
+        state.mapQuery = event.target.value;
+        const exact = findByName(state.mapQuery);
+        if (exact) state.selectedId = exact.id;
+        render();
+      }
+      if (event.target.matches('[data-action="jump-query"]')) {
+        state.jumpQuery = event.target.value;
+        jumpToPlace(state.jumpQuery);
+        render();
+      }
+    });
+
+    app.addEventListener("input", (event) => {
+      if (event.target.matches('[data-action="landing-query"]')) { state.landingQuery = event.target.value; render(); }
+      if (event.target.matches('[data-action="map-query"]')) { state.mapQuery = event.target.value; render(); }
+      if (event.target.matches('[data-action="jump-query"]')) { state.jumpQuery = event.target.value; }
+    });
+
+    app.addEventListener("click", (event) => {
+      const target = event.target.closest("[data-action]");
+      if (!target) return;
+      const action = target.dataset.action;
+      const value = target.dataset.value;
+      if (action === "date-mode") state.dateMode = value;
+      if (action === "theme") {
+        if (value === "전체") { state.selectedThemes = []; }
+        else {
+          const idx = state.selectedThemes.indexOf(value);
+          if (idx >= 0) state.selectedThemes.splice(idx, 1); else state.selectedThemes.push(value);
+        }
+        state.mapQuery = "";
+      }
+      if (action === "start") startExplore();
+      if (action === "reset") reset();
+      if (action === "map-mode") state.mapMode = value;
+      if (action === "select-place") state.selectedId = value;
+      if (action === "select-date") { state.activeDate = value; state.mapMode = "crowd"; }
+      if (action === "show-related") { state.originId = selectedPlace().id; state.showAlternatives = true; state.mapMode = state.activeDate ? "crowd" : "theme"; }
+      if (action === "close-alternatives") { state.showAlternatives = false; state.selectedId = originPlace().id; }
+      if (action === "back-origin") { state.selectedId = originPlace().id; state.showAlternatives = false; }
+      if (action === "jump-go") jumpToPlace(state.jumpQuery);
+      if (action === "show-result") state.showResult = true;
+      if (action === "close-result") {
+        if (event.target.closest("[data-modal]") && !event.target.matches('[data-action="close-result"]')) return;
+        state.showResult = false;
+      }
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
